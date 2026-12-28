@@ -9,7 +9,13 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout cannot read SHA-256 repositories: https://github.com/actions/checkout/issues/1843
+      - name: Checkout
+        shell: bash
+        run: |
+          git clone -q --no-checkout "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" .
+          git fetch -q origin "$GITHUB_REF"
+          git checkout -q "$GITHUB_SHA"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
