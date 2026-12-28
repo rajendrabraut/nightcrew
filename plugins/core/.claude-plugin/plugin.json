@@ -1,0 +1,10 @@
+{
+  "name": "core",
+  "version": "0.1.0",
+  "description": "Shared skills that every nightcrew agent works by: Ponytail, Superpowers and Lauren Tan's principles.",
+  "author": {
+    "name": "Rajendra Raut",
+    "url": "https://github.com/rajendrabraut"
+  },
+  "license": "MIT"
+}

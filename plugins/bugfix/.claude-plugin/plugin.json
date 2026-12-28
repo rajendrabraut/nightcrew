@@ -1,0 +1,13 @@
+{
+  "name": "bugfix",
+  "version": "0.1.0",
+  "description": "Bug fixing that starts from a failing reproduction and fixes the root cause.",
+  "author": {
+    "name": "Rajendra Raut",
+    "url": "https://github.com/rajendrabraut"
+  },
+  "license": "MIT",
+  "dependencies": [
+    "core"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "parallel": 1,
+  "budgetUsd": 20,
+  "perCallUsd": 5,
+  "maxRounds": 3,
+  "setup": [
+    "dotnet restore"
+  ],
+  "commands": [
+    "dotnet test"
+  ],
+  "allow": [
+    "Bash(dotnet build *)",
+    "Bash(dotnet test *)"
+  ],
+  "models": {
+    "verifier": "opus"
+  }
+}

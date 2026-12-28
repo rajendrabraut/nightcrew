@@ -1,0 +1,13 @@
+{
+  "name": "audit",
+  "version": "0.1.0",
+  "description": "Whole-repo audit in four separate passes, with a skeptic that tries to disprove each finding. Changes nothing.",
+  "author": {
+    "name": "Rajendra Raut",
+    "url": "https://github.com/rajendrabraut"
+  },
+  "license": "MIT",
+  "dependencies": [
+    "core"
+  ]
+}

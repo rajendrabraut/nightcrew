@@ -1,0 +1,13 @@
+{
+  "name": "ship",
+  "version": "0.1.0",
+  "description": "Handles branches, commits, pulls, pushes and merges, and asks for permission only at the push and the merge.",
+  "author": {
+    "name": "Rajendra Raut",
+    "url": "https://github.com/rajendrabraut"
+  },
+  "license": "MIT",
+  "dependencies": [
+    "guard"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "guard",
+  "version": "0.1.0",
+  "description": "Security: asks before destructive commands, blocks secrets from being written, and reviews changes for real vulnerabilities.",
+  "author": {
+    "name": "Rajendra Raut",
+    "url": "https://github.com/rajendrabraut"
+  },
+  "license": "MIT",
+  "dependencies": [
+    "core"
+  ]
+}

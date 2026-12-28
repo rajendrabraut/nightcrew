@@ -1,0 +1,55 @@
+{
+  "base": "main",
+  "parallel": 1,
+  "budgetUsd": 15,
+  "setup": [
+    "dotnet restore"
+  ],
+  "allow": [
+    "Bash(dotnet build *)",
+    "Bash(dotnet test *)"
+  ],
+  "tasks": [
+    {
+      "id": "callback-replay",
+      "title": "Ignore replayed payment callbacks",
+      "prompt": "A gateway callback that arrives twice must credit the order once. Use a unique constraint on the gateway transaction ID and treat the duplicate as success. Add tests named CallbackReplayTests, including two callbacks in parallel. The SQL must run on SQL Server 2014.",
+      "accept": "Amount and status are confirmed with the gateway before crediting. The duplicate returns the same response as the first call.",
+      "done": [
+        "dotnet test tests/App.Tests --filter CallbackReplayTests"
+      ],
+      "timeboxMin": 45,
+      "role": "database",
+      "kind": "bug",
+      "facts": {
+        "files": 4,
+        "areas": 2,
+        "unknowns": 0,
+        "risk": [
+          "money",
+          "concurrency"
+        ]
+      }
+    },
+    {
+      "id": "report-paging",
+      "title": "Page the sales report in SQL",
+      "prompt": "The sales report loads every row and pages in memory. Page in SQL with OFFSET/FETCH. Keep the response shape. Add tests named SalesReportPagingTests.",
+      "done": [
+        "dotnet test tests/App.Tests --filter SalesReportPagingTests"
+      ],
+      "timeboxMin": 30,
+      "role": "database",
+      "kind": "feature",
+      "facts": {
+        "files": 3,
+        "areas": 2,
+        "unknowns": 0,
+        "risk": []
+      }
+    }
+  ],
+  "regression": [
+    "dotnet test"
+  ]
+}

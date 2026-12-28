@@ -1,0 +1,13 @@
+{
+  "name": "slim",
+  "version": "0.1.0",
+  "description": "Keeps sessions small: context-size nudges, checkpoint and handoff across /clear, and a cheap scout agent for wide reads.",
+  "author": {
+    "name": "Rajendra Raut",
+    "url": "https://github.com/rajendrabraut"
+  },
+  "license": "MIT",
+  "dependencies": [
+    "core"
+  ]
+}

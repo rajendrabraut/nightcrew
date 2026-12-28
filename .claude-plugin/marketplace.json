@@ -1,0 +1,50 @@
+{
+  "name": "nightcrew",
+  "description": "Small, single-purpose Claude Code plugins for auditing, securing, fixing and running work to a deadline.",
+  "owner": {
+    "name": "Rajendra Raut",
+    "url": "https://github.com/rajendrabraut"
+  },
+  "plugins": [
+    {
+      "name": "core",
+      "source": "./plugins/core",
+      "description": "Shared skills that every nightcrew agent works by: Ponytail, Superpowers and Lauren Tan's principles."
+    },
+    {
+      "name": "slim",
+      "source": "./plugins/slim",
+      "description": "Keeps sessions small: context-size nudges, checkpoint and handoff across /clear, and a cheap scout agent for wide reads."
+    },
+    {
+      "name": "guard",
+      "source": "./plugins/guard",
+      "description": "Security: asks before destructive commands, blocks secrets from being written, and reviews changes for real vulnerabilities."
+    },
+    {
+      "name": "audit",
+      "source": "./plugins/audit",
+      "description": "Whole-repo audit in four separate passes, with a skeptic that tries to disprove each finding. Changes nothing."
+    },
+    {
+      "name": "bugfix",
+      "source": "./plugins/bugfix",
+      "description": "Bug fixing that starts from a failing reproduction and fixes the root cause."
+    },
+    {
+      "name": "crew",
+      "source": "./plugins/crew",
+      "description": "One coordinator that judges scope and feasibility, sizes each task, picks agents to match, and works to a deadline with repeated testing."
+    },
+    {
+      "name": "research",
+      "source": "./plugins/research",
+      "description": "Searches the web and GitHub for answers and existing code, and safety-checks a repository before anything from it touches your PC."
+    },
+    {
+      "name": "ship",
+      "source": "./plugins/ship",
+      "description": "Handles branches, commits, pulls, pushes and merges, and asks for permission only at the push and the merge."
+    }
+  ]
+}
