@@ -70,7 +70,38 @@ For a copy on disk, use its folder instead of `rajendrabraut/nightcrew`.
 | Claude Code (terminal, Code tab, VS Code) | yes | yes | yes | yes |
 | Cowork | yes | yes | yes | no |
 | Claude chat (web, desktop, mobile) | yes, one Claude plays all roles | no | no | no |
-| Codex and other tools that read `AGENTS.md` | the working rules only | no | no | no |
+| Codex | yes (untested) | not confirmed | not confirmed | no |
+| Antigravity | yes (untested) | not confirmed | not confirmed | no |
+| OpenCode | yes | no | no | no |
+| Other tools that read `AGENTS.md` | the working rules only | no | no | no |
+
+### Codex, Antigravity and OpenCode
+
+The Codex and Antigravity steps come from their official docs and are untested. The OpenCode step was tested with version 2.5.1.
+
+**Codex** ([docs](https://developers.openai.com/codex/plugins/build)):
+
+```
+codex plugin marketplace add rajendrabraut/nightcrew
+```
+
+Then start `codex`, type `/plugins` and install the ones you want. Install `core` too, because the others use its skills.
+
+**Antigravity** ([docs](https://antigravity.google/docs/migration/claude-code)): clone this repo, then import each plugin folder with the Antigravity CLI. In PowerShell:
+
+```
+Get-ChildItem nightcrew\plugins -Directory | ForEach-Object { agy plugin import $_.FullName }
+```
+
+**OpenCode** ([docs](https://opencode.ai/v2/docs/skills/)): clone this repo, add the full path of its `plugins` folder to `~/.config/opencode/opencode.json`, then restart OpenCode:
+
+```json
+{
+  "skills": ["C:/src/nightcrew/plugins"]
+}
+```
+
+In these tools, `crew:do`, `crew:plan` and `research:vet` may need the full path of their script, because they find it through a Claude Code variable. `crew.mjs auto` and `crew.mjs run` need Claude Code installed. Do not count on `guard` to stop a dangerous command there.
 
 ## Working rules for every project
 
