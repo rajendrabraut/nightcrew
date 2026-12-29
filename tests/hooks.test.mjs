@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, utimesSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { check } from '../plugins/guard/scripts/guard.mjs';
 
 const bash = (command) => check('Bash', { command })?.[0] ?? 'ok';
@@ -54,4 +54,12 @@ test('slim nudges once per step, from the main conversation only', () => {
   assert.match(run(SLIM, e).stdout, /130k/); assert.equal(run(SLIM, e).stdout, '');
   writeFileSync(transcript_path, row(20_000)); assert.equal(run(SLIM, e).stdout, '');
   writeFileSync(transcript_path, row(130_000)); assert.match(run(SLIM, e).stdout, /130k/);
+});
+test('scripts still run when the plugins folder is a link', () => {
+  const link = join(mkdtempSync(join(tmpdir(), 'link-')), 'plugins');
+  symlinkSync(resolve('plugins'), link, 'junction');
+  const go = (script, args, input) => spawnSync(process.execPath, [join(link, script), ...args], { encoding: 'utf8', input });
+  assert.match(go('guard/scripts/guard.mjs', [], '{"tool_name":"Bash","tool_input":{"command":"rm -rf /"}}').stdout, /"ask"/);
+  assert.equal(go('research/scripts/vet.mjs', []).status, 3);
+  assert.equal(go('crew/scripts/crew.mjs', []).status, 2);
 });

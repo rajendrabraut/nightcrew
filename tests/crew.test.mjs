@@ -160,3 +160,14 @@ test('sibling plugins are found in every install layout', () => {
     assert.equal(pluginDir('core', c), k); assert.throws(() => pluginDir('guard', c), /guard plugin is missing/);
   }
 });
+
+test('route names every skill and agent a user can pick, and none that does not exist', () => {
+  const text = readFileSync('plugins/crew/skills/route/SKILL.md', 'utf8');
+  const real = readdirSync('plugins').flatMap((p) => [
+    ...readdirSync(`plugins/${p}/skills`).map((s) => `${p}:${s}`),
+    ...(existsSync(`plugins/${p}/agents`) ? readdirSync(`plugins/${p}/agents`).map((a) => `${p}:${a.replace('.md', '')}`) : []),
+  ]);
+  const named = new Set([...text.matchAll(/`((?:core|crew|guard|slim|audit|bugfix|research|ship):[a-z-]+)`/g)].map((m) => m[1]));
+  assert.deepEqual([...named].filter((n) => !real.includes(n)), []);
+  assert.deepEqual(real.filter((n) => !n.startsWith('core:') && n !== 'crew:route' && !named.has(n)), []);
+});

@@ -1,6 +1,6 @@
 {
   "name": "crew",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "One coordinator that judges scope and feasibility, sizes each task, picks agents to match, and works to a deadline with repeated testing.",
   "author": {
     "name": "Rajendra Raut",

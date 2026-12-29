@@ -2,7 +2,7 @@
 // Static safety check of a repository. Downloads into quarantine and reads files; never runs, installs or builds anything.
 // Usage: vet.mjs <https url | owner/repo | folder> [--ref tag] [--path subfolder] [--no-osv]
 import { execFileSync } from 'node:child_process';
-import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { basename, extname, join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -177,6 +177,6 @@ async function main(argv) {
   return { STOP: 2, REVIEW: 1, INCOMPLETE: 1 }[verdict] ?? 0;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   main(process.argv.slice(2)).then((c) => { process.exitCode = c; }, (e) => { console.error(e.message); process.exitCode = 3; });
 }

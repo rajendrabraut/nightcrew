@@ -44,7 +44,7 @@ You can install any of them alone; `core` comes along by itself.
 | **bugfix** | `/bugfix:fix <symptom>` | Failing reproduction first, then the root cause, then proof. |
 | **research** | `/research:find <question>`, `/research:vet <repo link>` | Searches the web and GitHub. `vet` checks a repository in quarantine before it touches your PC, fixes what it can, then asks: proceed or not. |
 | **ship** | `/ship:git` | Does the branch, commit, pull, push and merge work. Asks only before a push, pull request or merge. |
-| **crew** | `/crew:do <goal>`, `/crew:plan`, `/crew:verify-setup` | `do` is the one entry point. `plan` writes a tasks file. `verify-setup` teaches agents to run your real app. |
+| **crew** | `/crew:route <request>`, `/crew:do <goal>`, `/crew:plan`, `/crew:verify-setup` | `route` picks the skill, agents and model for any request, skips steps that add nothing, and adapts to the tool it runs in. `do` is the entry point for building work. `plan` writes a tasks file. `verify-setup` teaches agents to run your real app. |
 
 ## Install
 

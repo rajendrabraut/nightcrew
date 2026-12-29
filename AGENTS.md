@@ -9,6 +9,7 @@
 - First settle scope, requirements and whether the goal is feasible here. If it is not, say what is missing.
 - Small work (up to 2 files, one area, no risk, no unknowns): one agent does it all. Do not start more.
 - Larger work: one coordinator assigns, one owner builds each task, a fresh reviewer checks it. In Claude Code use `/crew:do`.
+- Not sure which skill, agent or model fits, or whether one is needed: use `/crew:route`.
 - Every agent reports to the coordinator, never around it. Nobody approves their own work. Only the coordinator goes to the user.
 - After each fix rerun every check, not only the one that failed.
 

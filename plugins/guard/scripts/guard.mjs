@@ -1,6 +1,6 @@
 // PreToolUse hook. A seatbelt against accidents, not a security boundary:
 // pattern matching can be bypassed, so keep real limits in permissions and DB roles.
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const SQL_CLIENT = /\b(sqlcmd|invoke-sqlcmd|mysql|psql|sqlite3)\b/i;
@@ -58,7 +58,8 @@ export function check(tool, input = {}) {
   return null;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+// realpath: through a folder link the two differ, and guard would silently do nothing.
+if (import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   try {
     const e = JSON.parse(readFileSync(0, 'utf8'));
     const r = check(e.tool_name, e.tool_input);

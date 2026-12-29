@@ -1,6 +1,6 @@
 ---
 name: do
-description: The one entry point for work. Judges scope, requirements and feasibility, decides whether the work is small or large, picks the right agents, and tests until clean. Use when the user hands over any task, list of tasks, feature or project.
+description: The entry point for building work. Judges scope, requirements and feasibility, decides whether the work is small or large, picks the right agents, and tests until clean. Use when the user hands over any task, list of tasks, feature or project.
 argument-hint: "<goal or list of tasks> [within <time>]"
 ---
 Goal: $ARGUMENTS
