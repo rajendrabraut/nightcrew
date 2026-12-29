@@ -219,7 +219,7 @@ function createRun({ repo, plan, deadline, log = console.log }) {
     if (schema) args.push('--json-schema', JSON.stringify(schema));
     if (allow.length) args.push('--allowedTools', ...allow);
     reserved += cap;
-    const x = await run(claude[0], args, { cwd, input: prompt, timeoutMs: until - Date.now() });
+    const x = await run(claude[0], args, { cwd, input: prompt, env: { CREW_RUN: '1' }, timeoutMs: until - Date.now() });
     reserved -= cap;
     writeFileSync(join(home, 'logs', `${p2(++ctx.calls)}-${r.id}-${name.replace(':', '-')}.log`), `${x.out}\n--- stderr\n${x.err}`);
     let j = null;

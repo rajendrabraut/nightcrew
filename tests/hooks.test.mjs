@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { check } from '../plugins/guard/scripts/guard.mjs';
@@ -62,4 +62,10 @@ test('scripts still run when the plugins folder is a link', () => {
   assert.match(go('guard/scripts/guard.mjs', [], '{"tool_name":"Bash","tool_input":{"command":"rm -rf /"}}').stdout, /"ask"/);
   assert.equal(go('research/scripts/vet.mjs', []).status, 3);
   assert.equal(go('crew/scripts/crew.mjs', []).status, 2);
+});
+test('crew points to route at session start, but not inside a crew run', () => {
+  const { command, args } = JSON.parse(readFileSync('plugins/crew/hooks/hooks.json', 'utf8')).hooks.SessionStart[0].hooks[0];
+  const go = (CREW_RUN) => spawnSync(command, args, { encoding: 'utf8', env: { ...process.env, CREW_RUN } }).stdout;
+  assert.match(go(''), /crew:route/);
+  assert.equal(go('1'), '');
 });
